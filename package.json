@@ -59,7 +59,7 @@
     "eslint": "^10.16.0",
     "execa": "^10.2.1",
     "globby": "^16.2.4",
-    "oclif": "^6.0.18",
+    "oclif": "^6.0.19",
     "prettier": "^3.10.1",
     "ts-node": "^10.9.2",
     "tsconfig-paths": "^4.2.0",
