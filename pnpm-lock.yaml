@@ -198,11 +198,11 @@ importers:
         specifier: ^12.6.3
         version: 12.6.3(@nestjs/common@12.6.3(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(reflect-metadata@0.2.2)(rxjs@7.8.2)
       '@oclif/core':
-        specifier: ^5.1.12
+        specifier: ^5.1.13
         version: 5.1.16
       '@oxc-project/runtime':
-        specifier: ^0.160.0
-        version: 0.160.0
+        specifier: ^0.161.0
+        version: 0.161.0
       es-toolkit:
         specifier: ^1.53.2
         version: 1.53.2
@@ -213,7 +213,7 @@ importers:
         specifier: ^11.4.1
         version: 11.4.1
       renovate:
-        specifier: ^45.4.0
+        specifier: ^45.11.2
         version: 45.17.1(supports-color@8.1.1)(typanion@3.14.0)
       source-map-support:
         specifier: ^0.5.21
@@ -1284,8 +1284,8 @@ packages:
     resolution: {integrity: sha512-aOP45mbcOKbQVvFWfQmgoOPT8R2iwbbbgl83k4CujGV9BrJhFr3qG55MFpwFs4YLabpuW3HhzUY9eQxPlDqaZw==}
     engines: {node: '>=14'}
 
-  '@oxc-project/runtime@0.160.0':
-    resolution: {integrity: sha512-6XWuvmQVELB5jlf3CR0dXt5ZjJn9lKWJBy2BetZNU9CbYIvDdqWGZRoVtDhF0jb2TaW8GWx+TawTRQpPPfBSvA==}
+  '@oxc-project/runtime@0.161.0':
+    resolution: {integrity: sha512-bK3QkFDrW8g9RW7AMzBdAMG9XIRDFEbyiH517AqIOEYcztlxuL3TdTPYb+wURmYn1EAmCGWRuqKAV8ZkrIM8VQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
 
   '@oxc-project/types@0.160.0':
@@ -6188,7 +6188,7 @@ snapshots:
 
   '@opentelemetry/semantic-conventions@1.45.0': {}
 
-  '@oxc-project/runtime@0.160.0': {}
+  '@oxc-project/runtime@0.161.0': {}
 
   '@oxc-project/types@0.160.0': {}
 
