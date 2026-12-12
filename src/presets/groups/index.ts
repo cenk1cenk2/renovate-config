@@ -42,6 +42,7 @@ export enum Groups {
   NODE_PEER = 'node-peer',
   NODE_PACKAGE_MANAGER = 'node-package-manager',
   NODE_PACKAGE_MANAGER_MAJOR = 'node-package-manager-major',
+  NODE_LISTR2_MONOREPO = 'node-listr2-monorepo',
 
   GO_MINOR = 'go-minor',
 
