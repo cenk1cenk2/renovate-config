@@ -132,6 +132,7 @@
       "local>renovate/renovate-config:default/group-node-dev-dependencies",
       "local>renovate/renovate-config:default/group-node-minor-dependencies",
       "local>renovate/renovate-config:default/group-node-peer-dependencies",
+      "local>renovate/renovate-config:default/group-node-monorepos",
       "local>renovate/renovate-config:default/ring-node-slow",
       "local>renovate/renovate-config:default/ring-node-fast",
       "local>renovate/renovate-config:default/ring-node-none"
@@ -1077,6 +1078,21 @@
         ],
         "rangeStrategy": "widen",
         "enabled": false
+      }
+    ]
+  },
+  "group-node-monorepos": {
+    "packageRules": [
+      {
+        "matchManagers": [
+          "npm"
+        ],
+        "matchPackageNames": [
+          "listr2",
+          "@listr2/**"
+        ],
+        "groupName": "listr2 monorepo",
+        "groupSlug": "node-listr2-monorepo"
       }
     ]
   },

@@ -14,6 +14,7 @@ export default createPreset({
     Preset.GROUP_NODE_DEV_DEPENDENCIES,
     Preset.GROUP_NODE_MINOR_DEPENDENCIES,
     Preset.GROUP_NODE_PEER_DEPENDENCIES,
+    Preset.GROUP_NODE_MONOREPOS,
     Preset.RING_NODE_SLOW,
     Preset.RING_NODE_FAST,
     Preset.RING_NODE_NONE

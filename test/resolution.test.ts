@@ -366,6 +366,48 @@ describe('skip ci marker', () => {
   })
 })
 
+describe('listr2 monorepo', () => {
+  let branches: BranchConfig[]
+
+  beforeAll(async () => {
+    const { config: central } = await resolveConfigPresets({ extends: [`${SCOPE}${Preset.DEFAULT}`] })
+    const config: RenovateConfig = { ...mergeChildConfig(getConfig(), central), errors: [], warnings: [], repoIsOnboarded: true }
+    const dep = (depName: string, updateType: 'major' | 'minor', newValue: string): PackageDependency => ({
+      depName,
+      packageName: depName,
+      depType: 'dependencies',
+      datasource: 'npm',
+      currentValue: '1.0.0',
+      currentVersion: '1.0.0',
+      updates: [{ updateType, newValue, newVersion: newValue, newMajor: Number(newValue.split('.')[0]) }]
+    })
+
+    ;({ branches } = await branchifyUpgrades(config, {
+      [Managers.NODE]: [
+        { packageFile: 'package.json', deps: [dep('listr2', 'major', '2.0.0'), dep('@listr2/manager', 'major', '2.0.0'), dep('some-library', 'major', '2.0.0')] },
+        { packageFile: 'minor/package.json', deps: [dep('listr2', 'minor', '1.1.0'), dep('@listr2/prompt-adapter-enquirer', 'minor', '1.1.0')] }
+      ]
+    }))
+  }, 60_000)
+
+  const branchOf = (depName: string, updateType: string): string | undefined =>
+    branches.find((branch) => branch.upgrades.some((upgrade) => upgrade.depName === depName && upgrade.updateType === updateType))?.branchName
+
+  it('puts every package major on one branch', () => {
+    expect(branchOf('listr2', 'major')).toBe('renovate/major-node-listr2-monorepo')
+    expect(branchOf('@listr2/manager', 'major')).toBe('renovate/major-node-listr2-monorepo')
+  })
+
+  it('leaves other majors on their own branch', () => {
+    expect(branchOf('some-library', 'major')).toBe('renovate/some-library-2.x')
+  })
+
+  it('keeps minor updates on the fast ring', () => {
+    expect(branchOf('listr2', 'minor')).toBe('renovate/node-fast-ring')
+    expect(branchOf('@listr2/prompt-adapter-enquirer', 'minor')).toBe('renovate/node-fast-ring')
+  })
+})
+
 // `enabledManagers` is not mergeable, so the opt-in cannot list mise itself: whichever list resolves last would
 // replace `default`'s and switch every other manager off. `default` keeps mise in its list and disables its
 // dependencies before lookup instead, and `manager-mise` re-enables them.
