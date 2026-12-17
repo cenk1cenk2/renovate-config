@@ -213,7 +213,7 @@ importers:
         specifier: ^12.1.0
         version: 12.1.0
       renovate:
-        specifier: ^45.24.1
+        specifier: ^45.25.3
         version: 45.38.0(supports-color@8.1.1)(typanion@3.14.0)
       source-map-support:
         specifier: ^0.5.21
