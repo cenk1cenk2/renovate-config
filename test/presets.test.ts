@@ -235,10 +235,12 @@ const DISABLE_PRESETS: Preset[] = [
   Preset.MANAGER_GITLAB_CI_CUSTOM_DISABLE,
   Preset.MANAGER_OTEL_BUILDER_DISABLE,
   Preset.DATASOURCE_DOCKER_DISABLE,
+  Preset.DATASOURCE_DOCKER_DISABLE_MINOR,
+  Preset.DATASOURCE_DOCKER_DISABLE_MAJOR,
   Preset.DATASOURCE_GITHUB_RELEASES_DISABLE
 ]
 
-const DISABLE_PRESET_PATTERN = /-disable$/
+const DISABLE_PRESET_PATTERN = /-disable(?:-minor|-major)?$/
 
 // Every preset a repository extends for itself, rather than inheriting from `default`. They are the only
 // presets that may carry `Labels.OVERRIDE`, and the only ones the reachability guard exempts.
@@ -513,9 +515,12 @@ describe('disable', () => {
     const SCOPE = ['matchManagers', 'matchDepTypes', 'matchDatasources'] as const
 
     for (const name of DISABLE_PRESETS) {
-      const twin = name.replace(DISABLE_PRESET_PATTERN, '-no-automerge-minor') as Preset
+      const twin = name.replace(DISABLE_PRESET_PATTERN, name.endsWith('-major') ? '-no-automerge-major' : '-no-automerge-minor') as Preset
 
       expect(presets[twin], `${name} has no no-automerge twin`).toBeDefined()
+      if (!name.endsWith('-disable')) {
+        expect(presets[name].packageRules[0].matchUpdateTypes, name).toEqual(presets[twin].packageRules[0].matchUpdateTypes)
+      }
 
       for (const matcher of SCOPE) {
         expect(presets[name].packageRules[0][matcher], `${name}.${matcher} must mirror ${twin}`).toEqual(presets[twin].packageRules[0][matcher])
@@ -1288,12 +1293,12 @@ describe('rule validity', () => {
     expect(offenders).toEqual([])
   })
 
-  it('never bounds a disable by update type', () => {
+  it('bounds only level-specific disables by update type', () => {
     // A rule that disables while matching update types leaves every other update type enabled, and does
     // not match at all at the pre-lookup stage where `updateType` is still undefined.
     const offenders = allPackageRules.filter(([, rule]) => rule.enabled === false && rule.matchUpdateTypes).map(([name]) => name)
 
-    expect(offenders).toEqual([])
+    expect(offenders).toEqual([Preset.DATASOURCE_DOCKER_DISABLE_MINOR, Preset.DATASOURCE_DOCKER_DISABLE_MAJOR])
   })
 
   it('keeps peer and optional dependencies disabled', () => {

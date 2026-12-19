@@ -209,6 +209,8 @@ export enum Preset {
   MANAGER_GITLAB_CI_CUSTOM_DISABLE = 'manager-gitlab-ci-custom-disable',
   MANAGER_OTEL_BUILDER_DISABLE = 'manager-otel-builder-disable',
   DATASOURCE_DOCKER_DISABLE = 'datasource-docker-disable',
+  DATASOURCE_DOCKER_DISABLE_MINOR = 'datasource-docker-disable-minor',
+  DATASOURCE_DOCKER_DISABLE_MAJOR = 'datasource-docker-disable-major',
   DATASOURCE_GITHUB_RELEASES_DISABLE = 'datasource-github-releases-disable'
 }
 
@@ -422,6 +424,8 @@ export const PRESETS: Presets = {
   [Preset.MANAGER_GITLAB_CI_CUSTOM_DISABLE]: import('./managers/gitlab-ci/overrides/custom-disable.js').then((m) => m.default),
   [Preset.MANAGER_OTEL_BUILDER_DISABLE]: import('./managers/otel-builder/overrides/disable.js').then((m) => m.default),
   [Preset.DATASOURCE_DOCKER_DISABLE]: import('./datasources/docker/overrides/disable.js').then((m) => m.default),
+  [Preset.DATASOURCE_DOCKER_DISABLE_MINOR]: import('./datasources/docker/overrides/disable-minor.js').then((m) => m.default),
+  [Preset.DATASOURCE_DOCKER_DISABLE_MAJOR]: import('./datasources/docker/overrides/disable-major.js').then((m) => m.default),
   [Preset.DATASOURCE_GITHUB_RELEASES_DISABLE]: import('./datasources/github-releases/overrides/disable.js').then((m) => m.default)
 }
 
