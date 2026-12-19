@@ -781,6 +781,75 @@
       }
     ]
   },
+  "cnpg-kargo-major": {
+    "customManagers": [
+      {
+        "depTypeTemplate": "kargo-warehouse",
+        "customType": "regex",
+        "managerFilePatterns": [
+          "/(^|\\/)\\.promote\\/.+\\.ya?ml$/"
+        ],
+        "matchStringsStrategy": "recursive",
+        "matchStrings": [
+          "- image:[ \\t]*\\n(?:[ \\t]+(?:[^\\s-]|- ')[^\\n]*\\n)*",
+          "[\\s\\S]*\\n[ \\t]+repoURL:[ \\t]*[\"']?ghcr\\.io\\/cloudnative-pg\\/postgresql[\"']?[ \\t]*\\n[\\s\\S]*",
+          "\\n[ \\t]+allowTagsRegexes:[ \\t]*\\n[ \\t]+- '\\^\\d+\\\\\\.\\\\d\\+-[a-z]+-[a-z]+\\$'",
+          "'\\^(?<currentValue>\\d+)\\\\\\.\\\\d\\+-(?<flavor>[a-z]+-[a-z]+)\\$'"
+        ],
+        "depNameTemplate": "ghcr.io/cloudnative-pg/postgresql",
+        "extractVersionTemplate": "^(?<version>\\d+)\\.\\d+-{{{flavor}}}$",
+        "datasourceTemplate": "docker",
+        "versioningTemplate": "docker"
+      }
+    ]
+  },
+  "cnpg-image": {
+    "customManagers": [
+      {
+        "depTypeTemplate": "cnpg-image",
+        "customType": "regex",
+        "managerFilePatterns": [
+          "/(^|\\/)values\\.ya?ml$/",
+          "/(^|\\/)\\.deploy\\/.+\\.ya?ml$/"
+        ],
+        "matchStringsStrategy": "any",
+        "matchStrings": [
+          "imageName:[ \\t]*[\"']?(?<depName>ghcr\\.io\\/cloudnative-pg\\/postgresql):(?<currentValue>[^\"'\\s@]+)[\"']?[ \\t]*(?:\\n|$)"
+        ],
+        "datasourceTemplate": "docker",
+        "versioningTemplate": "docker"
+      }
+    ],
+    "packageRules": [
+      {
+        "matchManagers": [
+          "custom.regex"
+        ],
+        "matchDepTypes": [
+          "cnpg-image"
+        ],
+        "extends": [
+          ":semanticCommitTypeAll(fix)"
+        ]
+      },
+      {
+        "matchManagers": [
+          "custom.regex"
+        ],
+        "matchDepTypes": [
+          "cnpg-image"
+        ],
+        "matchUpdateTypes": [
+          "minor",
+          "patch"
+        ],
+        "addLabels": [
+          "automerge"
+        ],
+        "automerge": true
+      }
+    ]
+  },
   "group-node-minor-dependencies": {
     "packageRules": [
       {
