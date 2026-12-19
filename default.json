@@ -4800,6 +4800,49 @@
       }
     ]
   },
+  "datasource-docker-disable-minor": {
+    "packageRules": [
+      {
+        "addLabels": [
+          "renovate",
+          "renovate:override"
+        ],
+        "matchPackageNames": [
+          "{{arg0}}"
+        ],
+        "matchDatasources": [
+          "docker"
+        ],
+        "matchUpdateTypes": [
+          "minor",
+          "patch",
+          "pin",
+          "digest"
+        ],
+        "enabled": false
+      }
+    ]
+  },
+  "datasource-docker-disable-major": {
+    "packageRules": [
+      {
+        "addLabels": [
+          "renovate",
+          "renovate:override"
+        ],
+        "matchPackageNames": [
+          "{{arg0}}"
+        ],
+        "matchDatasources": [
+          "docker"
+        ],
+        "matchUpdateTypes": [
+          "major"
+        ],
+        "enabled": false
+      }
+    ]
+  },
   "datasource-github-releases-disable": {
     "packageRules": [
       {

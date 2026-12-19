@@ -278,7 +278,7 @@ describe('cnpg-image', () => {
 })
 
 describe('resolution', () => {
-  const resolve = async (...presets: Preset[]): Promise<RenovateConfig> => (await resolveConfigPresets({ extends: presets.map((name) => `${SCOPE}${name}`) })).config
+  const resolve = async (...presets: string[]): Promise<RenovateConfig> => (await resolveConfigPresets({ extends: presets.map((name) => `${SCOPE}${name}`) })).config
   const dep = (depType: string, currentValue: string, updates: PackageDependency['updates']): PackageDependency => ({
     depName: CNPG,
     packageName: CNPG,
@@ -301,29 +301,48 @@ describe('resolution', () => {
     expect(regexes).not.toContain(image.customManagers[0].matchStrings[0])
   })
 
-  it('opens a manual major for the kargo allowlist', async () => {
-    const config = await resolve(Preset.DEFAULT, Preset.CNPG_KARGO_MAJOR)
+  it.each([
+    [[], ['major', 'minor']],
+    [['minor'], ['major']],
+    [['major'], ['minor']],
+    [['minor', 'major'], []]
+  ])(
+    'disabling %j leaves %j for the deployed image and warehouse',
+    async (disabled, expected) => {
+      const config = await resolve(Preset.DEFAULT, Preset.CNPG_KARGO_MAJOR, ...disabled.map((level) => `datasource-docker-disable-${level}(${CNPG})`))
 
-    expect((await validateConfig('repository', config)).errors).toEqual([])
-    expect(config.customManagers).toHaveLength((central.customManagers?.length ?? 0) + 1)
+      expect((await validateConfig('repository', config)).errors).toEqual([])
+      expect(config.customManagers).toHaveLength((central.customManagers?.length ?? 0) + 1)
 
-    const { branches } = await branchifyUpgrades(
-      { ...mergeChildConfig(getConfig(), config), errors: [], warnings: [], repoIsOnboarded: true },
-      {
-        [Managers.REGEX]: [
-          {
-            packageFile: '.promote/values.yaml',
-            deps: [dep(kargo.customManagers[0].depTypeTemplate, '18', [{ updateType: 'major', newValue: '19', newVersion: '19', newMajor: 19 }])]
-          }
-        ]
+      const { branches } = await branchifyUpgrades(
+        { ...mergeChildConfig(getConfig(), config), errors: [], warnings: [], repoIsOnboarded: true },
+        {
+          [Managers.REGEX]: [
+            {
+              packageFile: '.promote/values.yaml',
+              deps: [dep(kargo.customManagers[0].depTypeTemplate, '18', [{ updateType: 'major', newValue: '19', newVersion: '19', newMajor: 19 }])]
+            },
+            {
+              packageFile: '.deploy/neutrino/postgresql/db.yaml',
+              deps: [
+                dep(DEP_TYPE_CNPG_IMAGE, '18.7-standard-trixie', [{ updateType: 'minor', newValue: '18.8-standard-trixie', newVersion: '18.8-standard-trixie', newMajor: 18 }])
+              ]
+            }
+          ]
+        }
+      )
+
+      expect(branches.flatMap((branch) => branch.upgrades.map((upgrade) => upgrade.updateType)).sort()).toEqual(expected)
+      if (expected.includes('major')) {
+        const major = branches.find((branch) => branch.upgrades[0].updateType === 'major')!
+
+        expect(major.automerge).not.toBe(true)
+        expect(major.addLabels).toEqual(expect.arrayContaining([Labels.UPDATE_MAJOR, Labels.MANAGER_KARGO]))
+        expect(major.prTitle).toContain('to v19')
       }
-    )
-
-    expect(branches).toHaveLength(1)
-    expect(branches[0].automerge).not.toBe(true)
-    expect(branches[0].addLabels).toEqual(expect.arrayContaining([Labels.UPDATE_MAJOR, Labels.MANAGER_KARGO]))
-    expect(branches[0].prTitle).toContain('to v19')
-  }, 60_000)
+    },
+    60_000
+  )
 
   it('automerges same-major cnpg image updates as fix and leaves majors manual', async () => {
     const config = await resolve(Preset.DEFAULT, Preset.CNPG_IMAGE)
