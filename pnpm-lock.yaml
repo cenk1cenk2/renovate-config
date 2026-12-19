@@ -204,7 +204,7 @@ importers:
         specifier: ^0.162.0
         version: 0.162.0
       es-toolkit:
-        specifier: ^1.53.2
+        specifier: ^1.54.0
         version: 1.54.0
       jsondiffpatch:
         specifier: ^0.7.7
@@ -213,7 +213,7 @@ importers:
         specifier: ^12.1.0
         version: 12.1.0
       renovate:
-        specifier: ^45.28.5
+        specifier: ^45.30.2
         version: 45.39.1(supports-color@8.1.1)(typanion@3.14.0)
       source-map-support:
         specifier: ^0.5.21
