@@ -1524,7 +1524,18 @@ describe('ignore paths', () => {
 
 describe('wiring', () => {
   // Consumer-facing presets are extended by the repositories that use them, not from inside this repo.
-  const ENTRYPOINTS: Preset[] = [Preset.DEFAULT, Preset.MANAGER_MISE, Preset.NO_TESTS, Preset.BRANCH_DEVELOP, Preset.BRANCH_BETA, Preset.GROUP_BY_UNIT, Preset.GROUP, ...PARAMETERIZED_PRESETS]
+  const ENTRYPOINTS: Preset[] = [
+    Preset.DEFAULT,
+    Preset.MANAGER_MISE,
+    Preset.CNPG_KARGO_MAJOR,
+    Preset.CNPG_IMAGE,
+    Preset.NO_TESTS,
+    Preset.BRANCH_DEVELOP,
+    Preset.BRANCH_BETA,
+    Preset.GROUP_BY_UNIT,
+    Preset.GROUP,
+    ...PARAMETERIZED_PRESETS
+  ]
 
   it('never reaches a no-automerge preset from default', () => {
     // Holding a package back is a per-repository call, and `groupName: null` from inside the graph would

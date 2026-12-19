@@ -37,6 +37,10 @@ export enum Preset {
   DATASOURCE_DOCKER = 'datasource-docker',
   DATASOURCE_GITHUB_RELEASES = 'datasource-github-releases',
 
+  // cnpg — opt-in, a repository extends one after `default`
+  CNPG_KARGO_MAJOR = 'cnpg-kargo-major',
+  CNPG_IMAGE = 'cnpg-image',
+
   // groups
   GROUP_NODE_MINOR_DEPENDENCIES = 'group-node-minor-dependencies',
   GROUP_NODE_DEV_DEPENDENCIES = 'group-node-dev-dependencies',
@@ -245,6 +249,11 @@ export const PRESETS: Presets = {
 
   [Preset.DATASOURCE_DOCKER]: import('./datasources/docker/datasource.js').then((m) => m.default),
   [Preset.DATASOURCE_GITHUB_RELEASES]: import('./datasources/github-releases/datasource.js').then((m) => m.default),
+
+  // cnpg
+
+  [Preset.CNPG_KARGO_MAJOR]: import('./managers/cnpg/kargo-major.js').then((m) => m.default),
+  [Preset.CNPG_IMAGE]: import('./managers/cnpg/image.js').then((m) => m.default),
 
   // groups
 

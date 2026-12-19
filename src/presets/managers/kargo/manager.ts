@@ -6,7 +6,7 @@ export const DEP_TYPE_KARGO_WAREHOUSE = 'kargo-warehouse'
 
 export const EXCLUDE_KARGO_PROMOTE_FILES = ['!**/.promote/**']
 
-const MANAGER_FILE_PATTERNS = ['/(^|\\/)\\.promote\\/.+\\.ya?ml$/']
+export const MANAGER_FILE_PATTERNS = ['/(^|\\/)\\.promote\\/.+\\.ya?ml$/']
 const SUBSCRIPTION_LINES = /(?:[ \t]+[^\s-][^\n]*\n)*?/.source
 const CONSTRAINT_VALUE = /[ \t]*["']?(?<currentValue>[~^][^"'\s]+)["']?/.source
 
