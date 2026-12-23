@@ -224,6 +224,9 @@
     "enabledManagers": [
       "cargo"
     ],
+    "extends": [
+      "local>renovate/renovate-config:default/group-rust-minor-dependencies"
+    ],
     "packageRules": [
       {
         "matchManagers": [
@@ -233,6 +236,15 @@
           "renovate",
           "manager:rust"
         ]
+      },
+      {
+        "matchManagers": [
+          "cargo"
+        ],
+        "matchPackageNames": [
+          "!laravel-bullmq"
+        ],
+        "minimumReleaseAge": "7 days"
       }
     ]
   },
@@ -1504,6 +1516,32 @@
       }
     ]
   },
+  "group-rust-minor-dependencies": {
+    "packageRules": [
+      {
+        "matchPackageNames": [
+          "*"
+        ],
+        "groupName": "rust all minor dependency updates",
+        "groupSlug": "rust-minor",
+        "matchUpdateTypes": [
+          "minor",
+          "patch",
+          "pin"
+        ],
+        "addLabels": [
+          "automerge"
+        ],
+        "automerge": true,
+        "matchManagers": [
+          "cargo"
+        ],
+        "schedule": [
+          "before 9am"
+        ]
+      }
+    ]
+  },
   "group-ansible-galaxy-minor-roles": {
     "packageRules": [
       {
@@ -2475,8 +2513,8 @@
         "matchPackageNames": [
           "{{arg0}}"
         ],
-        "groupName": "rust all minor automerge dependency updates",
-        "groupSlug": "rust-minor-automerge",
+        "groupName": "rust all minor dependency updates",
+        "groupSlug": "rust-minor",
         "matchUpdateTypes": [
           "minor",
           "patch",
