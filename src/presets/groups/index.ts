@@ -67,7 +67,7 @@ export enum Groups {
   PYTHON_MINOR = 'python-minor',
   PYTHON_MAJOR_AUTOMERGE = 'python-major-automerge',
 
-  RUST_MINOR_AUTOMERGE = 'rust-minor-automerge',
+  RUST_MINOR = 'rust-minor',
   RUST_MAJOR_AUTOMERGE = 'rust-major-automerge',
 
   OTEL_BUILDER_MINOR = 'otel-builder-minor',

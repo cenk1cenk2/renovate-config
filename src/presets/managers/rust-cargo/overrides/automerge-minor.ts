@@ -3,14 +3,15 @@ import { Groups } from '@groups'
 import { createPreset } from '@lib'
 import { Managers } from '@managers'
 
-// Opt-in per crate, argument passed by the consuming repository. No `digest` update type: cargo resolves
-// versions from crates.io, which has no digest to pin.
+// Opt-in per crate, argument passed by the consuming repository. Mirrors the central group down to the slug, so
+// an opt-in shares its merge request. No `digest` update type: cargo resolves versions from crates.io, which has
+// no digest to pin.
 export default createPreset({
   packageRules: [
     {
       matchPackageNames: ['{{arg0}}'],
-      groupName: 'rust all minor automerge dependency updates',
-      groupSlug: Groups.RUST_MINOR_AUTOMERGE,
+      groupName: 'rust all minor dependency updates',
+      groupSlug: Groups.RUST_MINOR,
       matchUpdateTypes: ['minor', 'patch', 'pin'],
       addLabels: [Labels.RENOVATE, Labels.OVERRIDE, Labels.AUTOMERGE],
       automerge: true,
